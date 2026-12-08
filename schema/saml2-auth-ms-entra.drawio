@@ -1,0 +1,194 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="saml2-web-entra-sso" name="SAML 2.0 - Web App &amp; MS Entra ID">
+    <mxGraphModel dx="1700" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== BANNIÈRE TITRE ==================== -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:18px;color:#FFFFFF;&quot;&gt;Authentification SAML 2.0 (SP-Initiated SSO) — Application Web &amp;harr; Microsoft Entra ID&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#DBEAFE;&quot;&gt;Web Browser SSO Profile : HTTP-Redirect Binding (AuthnRequest) &amp;amp; HTTP-POST Binding (SAMLResponse signée X.509)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=22;arcSize=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1620" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BANDES DE PHASES (ARRIÈRE-PLAN) ==================== -->
+        <mxCell id="phase1-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;dashed=1;dashPattern=6 4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="1245" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="phase1-badge" value="&lt;b&gt;Phase 1 : Initiation (SP-Initiated)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;fontColor=#1E293B;fontSize=11;fontFamily=Segoe UI;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="52" y="198" width="230" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="phase2-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#7DD3FC;dashed=1;dashPattern=6 4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="1245" height="305" as="geometry" />
+        </mxCell>
+        <mxCell id="phase2-badge" value="&lt;b&gt;Phase 2 : Authentification Microsoft Entra ID (IdP)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#0078D4;fontColor=#0C4A6E;fontSize=11;fontFamily=Segoe UI;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="52" y="438" width="310" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="phase3-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#86EFAC;dashed=1;dashPattern=6 4;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="750" width="1245" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="phase3-badge" value="&lt;b&gt;Phase 3 : Validation ACS &amp;amp; Session applicative&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#059669;fontColor=#064E3B;fontSize=11;fontFamily=Segoe UI;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="52" y="758" width="305" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LIGNES DE VIE (LIFELINES) ==================== -->
+        <mxCell id="lifeline-browser" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeWidth=2;strokeColor=#94A3B8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="174" as="sourcePoint" />
+            <mxPoint x="220" y="1116" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lifeline-sp" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeWidth=2;strokeColor=#6EE7B7;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="174" as="sourcePoint" />
+            <mxPoint x="660" y="1116" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lifeline-idp" value="" style="endArrow=none;dashed=1;dashPattern=6 6;html=1;strokeWidth=2;strokeColor=#93C5FD;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="174" as="sourcePoint" />
+            <mxPoint x="1100" y="1116" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== ACTEURS (EN-TÊTES) ==================== -->
+        <mxCell id="actor-browser-top" value="&lt;b style=&quot;font-size:13px;color:#0F172A;&quot;&gt;Utilisateur / Navigateur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;User-Agent (Client HTTPS)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="105" y="110" width="230" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-sp-top" value="&lt;b style=&quot;font-size:13px;color:#064E3B;&quot;&gt;Application Web&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#047857;&quot;&gt;Service Provider (SP) — app.exemple.com&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="535" y="110" width="250" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-idp-top" value="&lt;b style=&quot;font-size:13px;color:#0C4A6E;&quot;&gt;Microsoft Entra ID&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#0369A1;&quot;&gt;Identity Provider (IdP) — login.microsoftonline.com&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0078D4;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="965" y="110" width="270" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ACTEURS (PIEDS DE PAGE) ==================== -->
+        <mxCell id="actor-browser-bottom" value="&lt;b style=&quot;font-size:12px;color:#0F172A;&quot;&gt;Utilisateur / Navigateur&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="105" y="1116" width="230" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-sp-bottom" value="&lt;b style=&quot;font-size:12px;color:#064E3B;&quot;&gt;Application Web (SP)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="535" y="1116" width="250" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-idp-bottom" value="&lt;b style=&quot;font-size:12px;color:#0C4A6E;&quot;&gt;Microsoft Entra ID (IdP)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#0078D4;strokeWidth=1.5;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="965" y="1116" width="270" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PHASE 1 : ÉTAPES 1 À 3 ==================== -->
+        <mxCell id="step-1" value="&lt;b&gt;1.&lt;/b&gt; GET https://app.exemple.com/accueil &lt;i&gt;(pas de session locale)&lt;/i&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#334155;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F8FAFC;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="252" as="sourcePoint" />
+            <mxPoint x="660" y="252" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-2" value="&lt;b style=&quot;color:#065F46;&quot;&gt;2. Génère la requête SAML AuthnRequest&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#1E293B;&quot;&gt;ID unique, Issuer (Entity ID), ACS URL, RelayState (/accueil)&lt;br&gt;Encodage : Deflate + Base64 + URL-Encode&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=11;fontFamily=Segoe UI;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="276" width="350" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step-3" value="&lt;b&gt;3.&lt;/b&gt; HTTP 302 Redirect vers Entra ID (?SAMLRequest=...&amp;amp;RelayState=...)&lt;br&gt;&lt;span style=&quot;color:#047857;font-size:10px;&quot;&gt;[HTTP-Redirect Binding]&lt;/span&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#059669;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F8FAFC;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="392" as="sourcePoint" />
+            <mxPoint x="220" y="392" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== PHASE 2 : ÉTAPES 4 À 7 ==================== -->
+        <mxCell id="step-4" value="&lt;b&gt;4.&lt;/b&gt; GET https://login.microsoftonline.com/{tenant-id}/saml2?SAMLRequest=...&amp;amp;RelayState=..." style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#0078D4;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0F9FF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="496" as="sourcePoint" />
+            <mxPoint x="1100" y="496" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-5" value="&lt;b&gt;5.&lt;/b&gt; Vérifie session SSO Entra ; si absent : page de connexion + défi MFA / Accès conditionnel" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#0078D4;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0F9FF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="548" as="sourcePoint" />
+            <mxPoint x="220" y="548" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-6" value="&lt;b&gt;6.&lt;/b&gt; Saisie des identifiants Entra ID + validation MFA (Authenticator, FIDO2, etc.)" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#334155;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0F9FF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="600" as="sourcePoint" />
+            <mxPoint x="1100" y="600" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-7" value="&lt;b style=&quot;color:#005A9E;&quot;&gt;7. Génère et signe la SAMLResponse&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#1E293B;&quot;&gt;&amp;bull; Vérifie l'affectation utilisateur à l'Enterprise App&lt;br&gt;&amp;bull; Construit l'Assertion (NameID, Claims, Groupes, Validité)&lt;br&gt;&amp;bull; Signe en XML (RSA-SHA256) avec la clé privée X.509 IdP&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;fontSize=11;fontFamily=Segoe UI;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="925" y="628" width="345" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PHASE 3 : ÉTAPES 8 À 12 ==================== -->
+        <mxCell id="step-8" value="&lt;b&gt;8.&lt;/b&gt; HTTP 200 — Formulaire HTML auto-soumis (SAMLResponse Base64 + RelayState) &lt;span style=&quot;color:#0369A1;&quot;&gt;[HTTP-POST Binding]&lt;/span&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#0078D4;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0FDF4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="816" as="sourcePoint" />
+            <mxPoint x="220" y="816" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-9" value="&lt;b&gt;9.&lt;/b&gt; POST https://app.exemple.com/saml/acs (SAMLResponse + RelayState)" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#334155;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0FDF4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="866" as="sourcePoint" />
+            <mxPoint x="660" y="866" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-10" value="&lt;b style=&quot;color:#065F46;&quot;&gt;10. Validation de l'Assertion SAML (endpoint ACS)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#1E293B;&quot;&gt;&amp;bull; Vérifie la signature XML via le certificat public X.509 d'Entra ID&lt;br&gt;&amp;bull; Contrôle Audience, Destination, InResponseTo &amp;amp; NotBefore/NotOnOrAfter&lt;br&gt;&amp;bull; Extrait NameID &amp;amp; Claims/Rôles &amp;rarr; crée la session applicative&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;fontSize=11;fontFamily=Segoe UI;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="465" y="892" width="390" height="94" as="geometry" />
+        </mxCell>
+
+        <mxCell id="step-11" value="&lt;b&gt;11.&lt;/b&gt; HTTP 302 Redirect vers RelayState (/accueil)&lt;br&gt;+ Set-Cookie: SessionID &lt;i&gt;(HttpOnly, Secure, SameSite)&lt;/i&gt;" style="endArrow=open;endFill=0;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#059669;fontSize=11;fontFamily=Segoe UI;fontColor=#0F172A;verticalAlign=bottom;labelBackgroundColor=#F0FDF4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="1036" as="sourcePoint" />
+            <mxPoint x="220" y="1036" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="step-12" value="&lt;b&gt;12.&lt;/b&gt; GET /accueil (avec cookie SessionID) &amp;rarr; &lt;b style=&quot;color:#047857;&quot;&gt;HTTP 200 Accès autorisé&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#059669;fontSize=11;fontFamily=Segoe UI;fontColor=#064E3B;verticalAlign=bottom;labelBackgroundColor=#F0FDF4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="220" y="1084" as="sourcePoint" />
+            <mxPoint x="660" y="1084" as="targetPoint" />
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== COLONNE DROITE : CARTES D'ARCHITECTURE ==================== -->
+        <mxCell id="card-prereq-header" value="&lt;b&gt;Prérequis : Relation de confiance (Métadonnées)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#1E293B;fontColor=#FFFFFF;fontSize=12;fontFamily=Segoe UI;align=left;spacingLeft=12;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="110" width="350" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="card-prereq-body" value="&lt;b style=&quot;color:#0078D4;&quot;&gt;Côté Microsoft Entra ID (Enterprise App)&lt;/b&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Identifier (Entity ID)&lt;/b&gt; de l'application SP&lt;br&gt;&amp;bull; &lt;b&gt;Reply URL (ACS URL)&lt;/b&gt; : &lt;code&gt;/saml/acs&lt;/code&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Sign-on URL&lt;/b&gt; : URL d'accès de l'app&lt;br&gt;&amp;bull; &lt;b&gt;Claims &amp;amp; Attributes&lt;/b&gt; : NameID (UPN/email), rôles, groupes&lt;br&gt;&amp;bull; &lt;b&gt;Affectation&lt;/b&gt; des utilisateurs / groupes autorisés&lt;br&gt;&lt;br&gt;&lt;b style=&quot;color:#059669;&quot;&gt;Côté Application Web (Service Provider)&lt;/b&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Microsoft Entra Identifier&lt;/b&gt; (IdP Entity ID)&lt;br&gt;&amp;bull; &lt;b&gt;Login URL&lt;/b&gt; : &lt;code&gt;login.microsoftonline.com/{tenant}/saml2&lt;/code&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Certificat public X.509&lt;/b&gt; ou URL &lt;i&gt;Federation Metadata XML&lt;/i&gt; (recommandé pour la rotation auto)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;spacingRight=10;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="142" width="350" height="273" as="geometry" />
+        </mxCell>
+
+        <mxCell id="card-bindings-header" value="&lt;b&gt;Bindings &amp;amp; Éléments clés SAML 2.0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0078D4;fontColor=#FFFFFF;fontSize=12;fontFamily=Segoe UI;align=left;spacingLeft=12;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="430" width="350" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="card-bindings-body" value="&lt;b&gt;HTTP-Redirect Binding (étapes 3 &amp;rarr; 4)&lt;/b&gt;&lt;br&gt;L'&lt;code&gt;AuthnRequest&lt;/code&gt; (légère) est compressée (Deflate), encodée en Base64 et transmise en paramètre d'URL.&lt;br&gt;&lt;br&gt;&lt;b&gt;HTTP-POST Binding (étapes 8 &amp;rarr; 9)&lt;/b&gt;&lt;br&gt;La &lt;code&gt;SAMLResponse&lt;/code&gt; (volumineuse avec signature et claims) est postée vers l'ACS via un formulaire HTML auto-soumis.&lt;br&gt;&lt;br&gt;&lt;b&gt;RelayState&lt;/b&gt;&lt;br&gt;Paramètre opaque préservant l'URL demandée (&lt;code&gt;/accueil&lt;/code&gt;) tout au long du parcours SSO.&lt;br&gt;&lt;br&gt;&lt;b&gt;Assertion SAML&lt;/b&gt;&lt;br&gt;Jeton XML signé prouvant l'identité (&lt;code&gt;NameID&lt;/code&gt;), les droits/claims et la fenêtre de validité." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;spacingRight=10;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="462" width="350" height="273" as="geometry" />
+        </mxCell>
+
+        <mxCell id="card-security-header" value="&lt;b&gt;Points clés de Sécurité&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#059669;fontColor=#FFFFFF;fontSize=12;fontFamily=Segoe UI;align=left;spacingLeft=12;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="750" width="350" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="card-security-body" value="&lt;b&gt;1. Architecture Front-Channel uniquement&lt;/b&gt;&lt;br&gt;Aucun flux réseau direct entre l'application Web et Entra ID lors du login : le navigateur relaie tous les messages.&lt;br&gt;&lt;br&gt;&lt;b&gt;2. Signature XML obligatoire (RSA-SHA256)&lt;/b&gt;&lt;br&gt;Garantit l'authenticité et l'intégrité de l'Assertion (vérifiée avec le certificat public X.509 d'Entra).&lt;br&gt;&lt;br&gt;&lt;b&gt;3. Protection anti-rejeu &amp;amp; anti-détournement&lt;/b&gt;&lt;br&gt;Valider strictement &lt;code&gt;InResponseTo&lt;/code&gt;, &lt;code&gt;Assertion ID&lt;/code&gt;, &lt;code&gt;Audience&lt;/code&gt;, &lt;code&gt;Destination&lt;/code&gt; et &lt;code&gt;NotBefore/NotOnOrAfter&lt;/code&gt;.&lt;br&gt;&lt;br&gt;&lt;b&gt;4. Transport &amp;amp; Chiffrement&lt;/b&gt;&lt;br&gt;HTTPS/TLS obligatoire partout ; &lt;i&gt;Token Encryption&lt;/i&gt; optionnel si des claims sensibles transitent.&lt;br&gt;&lt;br&gt;&lt;b&gt;5. Cycle de vie du certificat&lt;/b&gt;&lt;br&gt;Anticiper le renouvellement du certificat Entra ID (validité 3 ans par défaut)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#86EFAC;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;spacingRight=10;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="782" width="350" height="318" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LÉGENDE ==================== -->
+        <mxCell id="legend-box" value="&lt;b&gt;Légende :&lt;/b&gt;  &lt;span style=&quot;color:#334155;&quot;&gt;&amp;mdash;&amp;mdash;&amp;blacktriangleright; Requête&lt;/span&gt;   |   &lt;span style=&quot;color:#0078D4;&quot;&gt;- - &amp;rsaquo; Réponse / Redirect&lt;/span&gt;   |   &lt;span style=&quot;color:#059669;&quot;&gt;&amp;#9645; Traitement&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontColor=#334155;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=middle;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="1116" width="350" height="46" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
