@@ -1,226 +1,313 @@
-<mxfile host="app.diagrams.net" agent="Antigravity">
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
   <diagram id="camion-teltonika-tachygraphe" name="Camion - Teltonika, Mobatime &amp; RDS">
-    <mxGraphModel dx="4030" dy="1109" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1140" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1920" dy="1580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1580" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title-banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=22;arcSize=12;fontFamily=Segoe UI;" value="&lt;b style=&quot;font-size:18px;color:#FFFFFF;&quot;&gt;Architecture Télématique &amp;amp; Gestion des Temps — Camions, Teltonika, Mobatime &amp;amp; RDS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1;&quot;&gt;Flux des données véhicule (GPS &amp;amp; K-LINE), carte conducteur, tachygraphe embarqué, plateformes web et infrastructure RDS&lt;/span&gt;" vertex="1">
-          <mxGeometry height="62" width="1840" x="40" y="20" as="geometry" />
+
+        <!-- ==================== BANNIÈRE TITRE ==================== -->
+        <mxCell id="title-banner" value="&lt;b style=&quot;font-size:18px;color:#FFFFFF;&quot;&gt;Architecture Télématique &amp;amp; Gestion des Temps — Camions, Teltonika, Mobatime &amp;amp; RDS&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1;&quot;&gt;Distinction des deux chemins de collecte : Chemin 1 (Automatique via boîtier Teltonika en 4G) vs Chemin 2 (Manuel via borne de déchargement)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=22;arcSize=12;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="18" width="1860" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="note-marie-laure" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=10;" value="&lt;b style=&quot;font-size:15px;color:#312E81;&quot;&gt;Marie-Laure — Plateforme Web&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Données chauffeurs, heures effectuées, absences&lt;/span&gt;" vertex="1">
-          <mxGeometry height="106" width="400" x="40" y="110" as="geometry" />
+
+        <!-- ==================== BANDEAUX DES 2 CHEMINS ==================== -->
+        <mxCell id="path1-banner" value="&lt;b style=&quot;font-size:13px;color:#312E81;&quot;&gt;① CHEMIN 1 — AUTOMATIQUE : Boîtier Teltonika embarqué &amp;rarr; Envoi 4G &amp;rarr; Plateforme Web&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;align=center;verticalAlign=middle;arcSize=20;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="96" width="800" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="tracking-mygeoloc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:16px;color:#0369A1;&quot;&gt;tracking.mygeoloc.ch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#0284C7;&quot;&gt;(plateforme web)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Suivi GPS temps réel, capteurs K-LINE &amp;amp; statut conducteur&lt;/span&gt;" vertex="1">
-          <mxGeometry height="108" width="400" x="40" y="286" as="geometry" />
+
+        <mxCell id="path2-banner" value="&lt;b style=&quot;font-size:13px;color:#9A3412;&quot;&gt;② CHEMIN 2 — MANUEL : Retrait carte conducteur &amp;rarr; Borne de déchargement (disponents) &amp;rarr; Mobatime &amp;amp; RDS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2;align=center;verticalAlign=middle;arcSize=20;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="910" y="96" width="980" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="mobatime-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#EAB308;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=5;" value="&lt;b style=&quot;font-size:15px;color:#854D0E;&quot;&gt;Mobatime&lt;/b&gt;" vertex="1">
-          <mxGeometry height="332" width="855" x="530" y="102" as="geometry" />
+
+        <!-- ==================== CHEMIN 1 (HAUT-GAUCHE) : PLATEFORMES WEB ==================== -->
+        <mxCell id="tracking-mygeoloc" value="&lt;b style=&quot;font-size:16px;color:#0369A1;&quot;&gt;tracking.mygeoloc.ch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#0284C7;&quot;&gt;(GEOLOC SA — plateforme web)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Suivi GPS temps réel, capteurs K-LINE &amp;amp; statut conducteur&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=2.5;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="152" width="430" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="tacoweb-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:16px;color:#065F46;&quot;&gt;Tacoweb&lt;/b&gt; &lt;span style=&quot;font-size:11px;color:#059669;&quot;&gt;(Futur)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#1E293B;&quot;&gt;Va remplacer Tacoscan&lt;/span&gt;" vertex="1">
-          <mxGeometry height="88" width="390" x="555" y="142" as="geometry" />
+
+        <mxCell id="note-marie-laure" value="&lt;b style=&quot;font-size:15px;color:#312E81;&quot;&gt;Marie-Laure — Plateforme Web&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#475569;&quot;&gt;Données chauffeurs, heures effectuées, absences&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="152" width="340" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="tacoscan-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:16px;color:#1E3A8A;&quot;&gt;Tacoscan&lt;/b&gt; &lt;span style=&quot;font-size:11px;color:#2563EB;&quot;&gt;(Actuel)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#1E293B;&quot;&gt;Marie-Laure importe les fichiers manuellement,&lt;br&gt;puis vérifie les heures et les envoie à l&#39;État...&lt;/span&gt;" vertex="1">
-          <mxGeometry height="122" width="390" x="555" y="286" as="geometry" />
+
+        <!-- Passerelle Teltonika 4G -->
+        <mxCell id="teltonika-top" value="&lt;b style=&quot;font-size:16px;color:#312E81;&quot;&gt;Teltonika&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#4338CA;&quot;&gt;Flux télématique (4G)&lt;/span&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=24;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2.5;fontFamily=Segoe UI;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="322" width="250" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="tachygraphe-disponents" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=36;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size: 15px; color: rgb(154, 52, 18);&quot;&gt;Borne de déchargement chez disponents&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(194, 65, 12);&quot;&gt;Lecteur / déchargement de carte conducteur&lt;/span&gt;" vertex="1">
-          <mxGeometry height="94" width="345" x="1010" y="294" as="geometry" />
+
+        <!-- ==================== CHEMIN 2 (HAUT-DROITE) : MOBATIME & RDS ==================== -->
+        <mxCell id="mobatime-group" value="&lt;b style=&quot;font-size:15px;color:#854D0E;&quot;&gt;Mobatime&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#EAB308;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="910" y="152" width="610" height="286" as="geometry" />
         </mxCell>
-        <mxCell id="rds-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=8;shadow=1;" value="&lt;b style=&quot;font-size:15px;color:#1E293B;&quot;&gt;RDS&lt;/b&gt;" vertex="1">
-          <mxGeometry height="240" width="400" x="1480" y="155" as="geometry" />
+
+        <mxCell id="tacoweb-box" value="&lt;b style=&quot;font-size:15px;color:#065F46;&quot;&gt;Tacoweb&lt;/b&gt; &lt;span style=&quot;font-size:11px;color:#059669;&quot;&gt;(Futur)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#1E293B;&quot;&gt;Va remplacer Tacoscan&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="190" width="275" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="db-sql" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Segoe UI;" value="&lt;br&gt;&lt;b style=&quot;font-size:15px;color:#1E3A8A;&quot;&gt;DB SQL&lt;/b&gt;" vertex="1">
-          <mxGeometry height="136" width="114" x="1518" y="220" as="geometry" />
+
+        <mxCell id="tacoscan-box" value="&lt;b style=&quot;font-size:15px;color:#1E3A8A;&quot;&gt;Tacoscan&lt;/b&gt; &lt;span style=&quot;font-size:11px;color:#2563EB;&quot;&gt;(Actuel)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#1E293B;&quot;&gt;Marie-Laure importe les fichiers manuellement,&lt;br&gt;puis vérifie les heures et les envoie à l&#39;État...&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="306" width="275" height="114" as="geometry" />
         </mxCell>
-        <mxCell id="rds-service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;service&lt;/b&gt;" vertex="1">
-          <mxGeometry height="64" width="130" x="1720" y="256" as="geometry" />
+
+        <mxCell id="badge-manuel-borne" value="&lt;b style=&quot;font-size:11px;color:#FFFFFF;&quot;&gt;② 100 % MANUEL&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA580C;strokeColor=#C2410C;strokeWidth=1.5;arcSize=50;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1295" y="196" width="150" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="teltonika-top" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=24;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2.5;fontFamily=Segoe UI;shadow=1;" value="&lt;b style=&quot;font-size:16px;color:#312E81;&quot;&gt;Teltonika&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#4338CA;&quot;&gt;Flux télématique&lt;/span&gt;" vertex="1">
-          <mxGeometry height="64" width="250" x="520" y="468" as="geometry" />
+
+        <mxCell id="borne-disponents" value="&lt;b style=&quot;font-size:14px;color:#9A3412;&quot;&gt;Borne de déchargement&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#C2410C;&quot;&gt;&lt;b&gt;(chez disponents)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#7C2D12;&quot;&gt;Lecteur / déchargement manuel&lt;br&gt;de carte conducteur (fichiers .ddd)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=28;shadow=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="296" width="260" height="124" as="geometry" />
         </mxCell>
-        <mxCell id="road-base" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=4;strokeColor=#94A3B8;" value="">
+
+        <!-- Infrastructure RDS -->
+        <mxCell id="rds-group" value="&lt;b style=&quot;font-size:15px;color:#1E293B;&quot;&gt;RDS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="172" width="320" height="248" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db-sql" value="&lt;br&gt;&lt;b style=&quot;font-size:15px;color:#1E3A8A;&quot;&gt;DB SQL&lt;/b&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1592" y="226" width="104" height="144" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rds-service" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;service&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="268" width="118" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CHEMIN 1 (BAS-GAUCHE) : BOÎTIER TELTONIKA EMBARQUÉ ==================== -->
+        <mxCell id="teltonika-box-group" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;① Teltonika (Boîtier embarqué — Auto 4G)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F7FF;strokeColor=#4F46E5;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="462" width="430" height="588" as="geometry" />
+        </mxCell>
+
+        <mxCell id="teltonika-puce" value="&lt;b style=&quot;font-size:13.5px;color:#FFFFFF;&quot;&gt;Boîtier télématique Teltonika (GPS + SIM 4G)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4F46E5;strokeColor=#312E81;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="502" width="350" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-chauffeur" value="&lt;b style=&quot;font-size:13px;color:#1E293B;&quot;&gt;Données chauffeur (temps réel)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#64748B;&quot;&gt;Nom conducteur, n° carte, présence &amp;amp; statut (Repos / Conduite)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Segoe UI;arcSize=34;" vertex="1" parent="1">
+          <mxGeometry x="50" y="602" width="390" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="plus-sign" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;+&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="233" y="676" width="24" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-vehicule" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#4F46E5;color:#FFFFFF;padding:5px 10px;border-radius:4px;font-weight:bold;font-size:11.5px;margin-bottom:6px;&quot;&gt;Données véhicule (K-LINE) + Données GPS — Exemple réel&lt;/div&gt;&lt;div style=&quot;background:#F1F5F9;padding:5px 8px;border-radius:4px;font-size:10.5px;color:#0F172A;margin-bottom:6px;&quot;&gt;&lt;b&gt;Véhicule 110.4001&lt;/b&gt; (Orllati)&lt;br&gt;&lt;b&gt;GPS :&lt;/b&gt; Route de Bettens 13.2, 1042 Assens (VD)&lt;br&gt;&lt;b&gt;Vitesse GPS :&lt;/b&gt; 0 km/h &amp;nbsp;|&amp;nbsp; &lt;b&gt;Km :&lt;/b&gt; 57 733 km &amp;nbsp;|&amp;nbsp; &lt;b&gt;Satellites :&lt;/b&gt; 33&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;color:#1E293B;line-height:1.5;padding:0 4px;&quot;&gt;&lt;b&gt;Capteurs (Sensor values) :&lt;/b&gt;&lt;br&gt;&amp;bull; &lt;b&gt;APC :&lt;/b&gt; Off &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; &lt;b&gt;K-LINE Vitesse :&lt;/b&gt; 0.00 km/h&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Odomètre :&lt;/b&gt; 319 239.00 km&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Statut conducteur :&lt;/b&gt; &lt;span style=&quot;color:#2563EB;&quot;&gt;Repos (0.00)&lt;/span&gt;&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE N° carte conducteur :&lt;/b&gt; 1000000034010700&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Présence de la carte :&lt;/b&gt; &lt;span style=&quot;color:#DC2626;font-weight:bold;&quot;&gt;0&lt;/span&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Tension Batterie :&lt;/b&gt; 24.57 V &amp;nbsp;|&amp;nbsp; &lt;b&gt;Conducteur :&lt;/b&gt; Kejdi Berisha&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;align=left;verticalAlign=top;spacing=8;fontFamily=Segoe UI;arcSize=6;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="710" width="390" height="320" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CENTRE-BAS : CAMION REDIMENSIONNÉ + TACHYGRAPHE + ROUES ANIMÉES ==================== -->
+        <!-- Route (sol + ligne pointillée animée vers la gauche) -->
+        <mxCell id="road-base" value="" style="endArrow=none;html=1;strokeWidth=4;strokeColor=#94A3B8;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="50" y="1018" as="sourcePoint" />
-            <mxPoint x="985" y="1018" as="targetPoint" />
+            <mxPoint x="555" y="892" as="sourcePoint" />
+            <mxPoint x="1115" y="892" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="road-dashes-anim" edge="1" parent="1" style="endArrow=none;dashed=1;dashPattern=14 14;html=1;strokeWidth=2;strokeColor=#CBD5E1;flowAnimation=1;" value="">
+        <mxCell id="road-dashes-anim" value="" style="endArrow=none;dashed=1;dashPattern=12 12;html=1;strokeWidth=2;strokeColor=#CBD5E1;flowAnimation=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="985" y="1026" as="sourcePoint" />
-            <mxPoint x="50" y="1026" as="targetPoint" />
+            <mxPoint x="1115" y="900" as="sourcePoint" />
+            <mxPoint x="555" y="900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="truck-antenna" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#475569;" value="">
+
+        <!-- Antenne sur le toit du camion -->
+        <mxCell id="truck-antenna" value="" style="endArrow=none;html=1;strokeWidth=2.5;strokeColor=#475569;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="210" y="582" as="sourcePoint" />
-            <mxPoint x="184" y="528" as="targetPoint" />
+            <mxPoint x="655" y="604" as="sourcePoint" />
+            <mxPoint x="638" y="566" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="truck-antenna-tip" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#4F46E5;strokeColor=#312E81;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="10" width="10" x="179" y="522" as="geometry" />
+        <mxCell id="truck-antenna-tip" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#4F46E5;strokeColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="633" y="560" width="9" height="9" as="geometry" />
         </mxCell>
-        <mxCell id="truck-cargo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=3;arcSize=4;shadow=1;" value="" vertex="1">
-          <mxGeometry height="388" width="630" x="80" y="582" as="geometry" />
+
+        <!-- Caisse / Remorque du camion (redimensionnée) -->
+        <mxCell id="truck-cargo" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=3;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="575" y="604" width="370" height="256" as="geometry" />
         </mxCell>
-        <mxCell id="truck-stripe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=none;" value="" vertex="1">
-          <mxGeometry height="14" width="624" x="83" y="852" as="geometry" />
+
+        <!-- Bande décorative latérale caisse -->
+        <mxCell id="truck-stripe" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="578" y="778" width="364" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="truck-cab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=3;arcSize=8;shadow=1;" value="" vertex="1">
-          <mxGeometry height="342" width="230" x="710" y="628" as="geometry" />
+
+        <!-- Cabine avant du camion -->
+        <mxCell id="truck-cab" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=3;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="636" width="142" height="224" as="geometry" />
         </mxCell>
-        <mxCell id="truck-windshield" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#334155;strokeWidth=2;arcSize=12;" value="" vertex="1">
-          <mxGeometry height="114" width="98" x="824" y="648" as="geometry" />
+
+        <!-- Pare-brise cabine -->
+        <mxCell id="truck-windshield" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#334155;strokeWidth=2;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="650" width="60" height="68" as="geometry" />
         </mxCell>
-        <mxCell id="truck-steering-wheel" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#334155;strokeWidth=2.5;" value="" vertex="1">
-          <mxGeometry height="34" width="34" x="776" y="722" as="geometry" />
+
+        <!-- Volant dans la cabine -->
+        <mxCell id="truck-steering-wheel" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="984" y="694" width="22" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="truck-steering-col" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=2.5;strokeColor=#334155;" value="">
+        <mxCell id="truck-steering-col" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="793" y="739" as="sourcePoint" />
-            <mxPoint x="812" y="768" as="targetPoint" />
+            <mxPoint x="995" y="705" as="sourcePoint" />
+            <mxPoint x="1008" y="724" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="truck-grille" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#64748B;strokeWidth=1.5;arcSize=16;" value="" vertex="1">
-          <mxGeometry height="54" width="18" x="920" y="810" as="geometry" />
+
+        <!-- Phare, calandre et pare-chocs -->
+        <mxCell id="truck-grille" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#64748B;strokeWidth=1.5;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="750" width="12" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="truck-headlight" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE047;strokeColor=#CA8A04;strokeWidth=1.5;arcSize=20;" value="" vertex="1">
-          <mxGeometry height="34" width="16" x="924" y="876" as="geometry" />
+        <mxCell id="truck-headlight" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE047;strokeColor=#CA8A04;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="794" width="11" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="truck-bumper" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#1E293B;strokeWidth=1.5;arcSize=20;" value="" vertex="1">
-          <mxGeometry height="28" width="28" x="924" y="936" as="geometry" />
+        <mxCell id="truck-bumper" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#1E293B;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="1076" y="836" width="18" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="wheel-arch-rear" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2.5;arcSize=20;" value="" vertex="1">
-          <mxGeometry height="86" width="156" x="172" y="886" as="geometry" />
+
+        <!-- Passages de roues -->
+        <mxCell id="wheel-arch-rear" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2.5;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="628" y="804" width="104" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="wheel-arch-front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2.5;arcSize=20;" value="" vertex="1">
-          <mxGeometry height="86" width="156" x="738" y="886" as="geometry" />
+        <mxCell id="wheel-arch-front" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=2.5;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="960" y="804" width="104" height="58" as="geometry" />
         </mxCell>
-        <mxCell id="wheel-rear-animated" parent="1" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTYiIGZpbGw9IiMxRTI5M0IiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGc+CiAgICA8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA2MCA2MCIgdG89IjM2MCA2MCA2MCIgZHVyPSIxLjZzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtZGFzaGFycmF5PSIxMCA5Ii8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzNSIgZmlsbD0iI0UyRThGMCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxsaW5lIHgxPSI2MCIgeTE9IjI3IiB4Mj0iNjAiIHkyPSI5MyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI5IiB5MT0iNDIiIHgyPSI5MSIgeTI9Ijc4IiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjkiIHkxPSI3OCIgeDI9IjkxIiB5Mj0iNDIiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iNDAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI3NyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iODAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNDMiIGN5PSI3MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjUwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMTMiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1IiBmaWxsPSIjOTRBM0I4Ii8+Cjwvc3ZnPg==;" value="" vertex="1">
-          <mxGeometry height="120" width="120" x="190" y="896" as="geometry" />
+
+        <!-- ROUES ANIMÉES (SVG embarqué avec rotation continue 360°) -->
+        <mxCell id="wheel-rear-animated" value="" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTYiIGZpbGw9IiMxRTI5M0IiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGc+CiAgICA8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA2MCA2MCIgdG89IjM2MCA2MCA2MCIgZHVyPSIxLjZzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtZGFzaGFycmF5PSIxMCA5Ii8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzNSIgZmlsbD0iI0UyRThGMCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxsaW5lIHgxPSI2MCIgeTE9IjI3IiB4Mj0iNjAiIHkyPSI5MyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI5IiB5MT0iNDIiIHgyPSI5MSIgeTI9Ijc4IiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjkiIHkxPSI3OCIgeDI9IjkxIiB5Mj0iNDIiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iNDAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI3NyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iODAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNDMiIGN5PSI3MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjUwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMTMiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1IiBmaWxsPSIjOTRBM0I4Ii8+Cjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="640" y="810" width="80" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="wheel-front-animated" parent="1" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTYiIGZpbGw9IiMxRTI5M0IiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGc+CiAgICA8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA2MCA2MCIgdG89IjM2MCA2MCA2MCIgZHVyPSIxLjZzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtZGFzaGFycmF5PSIxMCA5Ii8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzNSIgZmlsbD0iI0UyRThGMCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxsaW5lIHgxPSI2MCIgeTE9IjI3IiB4Mj0iNjAiIHkyPSI5MyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI5IiB5MT0iNDIiIHgyPSI5MSIgeTI9Ijc4IiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjkiIHkxPSI3OCIgeDI9IjkxIiB5Mj0iNDIiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iNDAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI3NyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iODAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNDMiIGN5PSI3MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjUwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMTMiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1IiBmaWxsPSIjOTRBM0I4Ii8+Cjwvc3ZnPg==;" value="" vertex="1">
-          <mxGeometry height="120" width="120" x="756" y="896" as="geometry" />
+
+        <mxCell id="wheel-front-animated" value="" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTYiIGZpbGw9IiMxRTI5M0IiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPGc+CiAgICA8YW5pbWF0ZVRyYW5zZm9ybSBhdHRyaWJ1dGVOYW1lPSJ0cmFuc2Zvcm0iIHR5cGU9InJvdGF0ZSIgZnJvbT0iMCA2MCA2MCIgdG89IjM2MCA2MCA2MCIgZHVyPSIxLjZzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPgogICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtZGFzaGFycmF5PSIxMCA5Ii8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzNSIgZmlsbD0iI0UyRThGMCIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxsaW5lIHgxPSI2MCIgeTE9IjI3IiB4Mj0iNjAiIHkyPSI5MyIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjI5IiB5MT0iNDIiIHgyPSI5MSIgeTI9Ijc4IiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8bGluZSB4MT0iMjkiIHkxPSI3OCIgeDI9IjkxIiB5Mj0iNDIiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iNDAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI3NyIgY3k9IjcwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iODAiIHI9IjMuNSIgZmlsbD0iIzFFMjkzQiIvPgogICAgPGNpcmNsZSBjeD0iNDMiIGN5PSI3MCIgcj0iMy41IiBmaWxsPSIjMUUyOTNCIi8+CiAgICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjUwIiByPSIzLjUiIGZpbGw9IiMxRTI5M0IiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iMTMiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1IiBmaWxsPSIjOTRBM0I4Ii8+Cjwvc3ZnPg==;" vertex="1" parent="1">
+          <mxGeometry x="972" y="810" width="80" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="note-question" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" value="&lt;b style=&quot;font-size:16px;color:#1E3A8A;&quot;&gt;Combien de camions utilisent Teltonika ?&lt;/b&gt;" vertex="1">
-          <mxGeometry height="58" width="430" x="120" y="625" as="geometry" />
+
+        <!-- ÉLÉMENTS DANS LE CAMION : QUESTION + TACHYGRAPHE -->
+        <mxCell id="note-question" value="&lt;b style=&quot;font-size:13px;color:#1E3A8A;&quot;&gt;Combien de camions utilisent Teltonika ?&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="593" y="620" width="334" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="tachygraphe-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=36;shadow=1;" value="&lt;b style=&quot;font-size:16px;color:#9A3412;&quot;&gt;Tachygraphe&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#C2410C;&quot;&gt;Embarqué dans le camion&lt;/span&gt;" vertex="1">
-          <mxGeometry height="74" width="230" x="455" y="750" as="geometry" />
+
+        <mxCell id="tachygraphe-box" value="&lt;b style=&quot;font-size:15px;color:#9A3412;&quot;&gt;Tachygraphe&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#C2410C;&quot;&gt;Embarqué dans le camion&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=36;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="675" y="694" width="220" height="66" as="geometry" />
         </mxCell>
-        <mxCell id="carte-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=26;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:15px;color:#9A3412;&quot;&gt;Carte conducteur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#7C2D12;&quot;&gt;Détient les données personnelles du chauffeur&lt;br&gt;(nom, n° de carte, temps de conduite &amp;amp; repos)&lt;/span&gt;" vertex="1">
-          <mxGeometry height="118" width="330" x="1010" y="655" as="geometry" />
+
+        <mxCell id="truck-caption" value="&lt;span style=&quot;font-size:11.5px;color:#64748B;&quot;&gt;&lt;b&gt;Source commune :&lt;/b&gt; Camion avec tachygraphe numérique &amp;amp; boîtier Teltonika&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="575" y="914" width="520" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="chauffeur-card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;shadow=1;" value="" vertex="1">
-          <mxGeometry height="106" width="290" x="1030" y="860" as="geometry" />
+
+        <!-- ==================== CHEMIN 2 (BAS-DROITE) : CARTE CONDUCTEUR & CHAUFFEUR ==================== -->
+        <mxCell id="carte-box" value="&lt;b style=&quot;font-size:15px;color:#9A3412;&quot;&gt;Carte conducteur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#7C2D12;&quot;&gt;Détient les données personnelles du chauffeur&lt;br&gt;(nom, n° de carte, temps de conduite &amp;amp; repos)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=3;fontFamily=Segoe UI;arcSize=26;shadow=1;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="664" width="330" height="126" as="geometry" />
         </mxCell>
-        <mxCell id="chauffeur-avatar" parent="1" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzOCIgZmlsbD0iI0ZGRjdFRCIgc3Ryb2tlPSIjRUE1ODBDIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjcgQzI0IDE4IDU2IDE4IDU2IDI3IFoiIGZpbGw9IiMxRTI5M0IiLz4KICA8cmVjdCB4PSIyMSIgeT0iMjUiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUE1ODBDIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNiIgcj0iMTEiIGZpbGw9IiNGREJBNzQiIHN0cm9rZT0iIzlBMzQxMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE4IDY3IEMxOCA1MyA2MiA1MyA2MiA2NyBaIiBmaWxsPSIjMzM0MTU1IiBzdHJva2U9IiMxRTI5M0IiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzYsNTMgNDQsNTMgNDIsNjQgMzgsNjQiIGZpbGw9IiNFQTU4MEMiLz4KPC9zdmc+;" value="" vertex="1">
-          <mxGeometry height="76" width="76" x="1048" y="875" as="geometry" />
+
+        <mxCell id="chauffeur-card" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="854" width="290" height="106" as="geometry" />
         </mxCell>
-        <mxCell id="chauffeur-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Segoe UI;" value="&lt;b style=&quot;font-size: 16px; color: rgb(15, 23, 42);&quot;&gt;Chauffeur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 11px; color: rgb(49, 46, 129);&quot;&gt;Titulaire de la carte&lt;br&gt;conducteur&lt;/span&gt;" vertex="1">
-          <mxGeometry height="70" width="170" x="1138" y="878" as="geometry" />
+        <mxCell id="chauffeur-avatar" value="" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;imageAspect=1;aspect=fixed;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzOCIgZmlsbD0iI0ZGRjdFRCIgc3Ryb2tlPSIjRUE1ODBDIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjcgQzI0IDE4IDU2IDE4IDU2IDI3IFoiIGZpbGw9IiMxRTI5M0IiLz4KICA8cmVjdCB4PSIyMSIgeT0iMjUiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRUE1ODBDIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNiIgcj0iMTEiIGZpbGw9IiNGREJBNzQiIHN0cm9rZT0iIzlBMzQxMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTE4IDY3IEMxOCA1MyA2MiA1MyA2MiA2NyBaIiBmaWxsPSIjMzM0MTU1IiBzdHJva2U9IiMxRTI5M0IiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzYsNTMgNDQsNTMgNDIsNjQgMzgsNjQiIGZpbGw9IiNFQTU4MEMiLz4KPC9zdmc+;" vertex="1" parent="1">
+          <mxGeometry x="1243" y="869" width="76" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="teltonika-box-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#EAB308;strokeWidth=2;dashed=1;dashPattern=6 4;verticalAlign=top;spacingTop=8;fontFamily=Segoe UI;arcSize=5;" value="&lt;b style=&quot;font-size:14px;color:#854D0E;&quot;&gt;Teltonika (Boîtier embarqué)&lt;/b&gt;" vertex="1">
-          <mxGeometry height="546" width="480" x="1400" y="542" as="geometry" />
+        <mxCell id="chauffeur-label" value="&lt;b style=&quot;font-size:16px;color:#0F172A;&quot;&gt;Chauffeur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#64748B;&quot;&gt;Titulaire de la carte&lt;br&gt;conducteur&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1333" y="872" width="170" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="teltonika-puce" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Segoe UI;arcSize=16;shadow=1;" value="&lt;span&gt;&lt;strong style=&quot;color: light-dark(rgb(49, 46, 129), rgb(189, 186, 255)); font-size: 14px; font-weight: bold;&quot;&gt;Boîtier télématique&amp;nbsp;&lt;/strong&gt;&lt;b style=&quot;font-size: 14px; color: rgb(49, 46, 129);&quot;&gt;Teltonika&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span&gt;&lt;font style=&quot;font-size: 11px; color: rgb(49, 46, 129);&quot;&gt;GPS + SIM 4G&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="48" width="170" x="1555" y="582" as="geometry" />
+
+        <!-- ==================== ENCART COMPARATIF DES 2 CHEMINS (BAS-DROITE) ==================== -->
+        <mxCell id="legend-group" value="&lt;b style=&quot;font-size:14px;color:#0F172A;&quot;&gt;Comparatif des 2 chemins&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=2;verticalAlign=top;spacingTop=10;fontFamily=Segoe UI;arcSize=8;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="476" width="320" height="484" as="geometry" />
         </mxCell>
-        <mxCell id="data-chauffeur" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=2;fontFamily=Segoe UI;arcSize=40;" value="&lt;b style=&quot;font-size:13px;color:#1E293B;&quot;&gt;Données chauffeur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#64748B;&quot;&gt;Nom conducteur, n° carte, présence &amp;amp; statut (Repos / Conduite)&lt;/span&gt;" vertex="1">
-          <mxGeometry height="60" width="430" x="1425" y="684" as="geometry" />
+
+        <mxCell id="legend-path1" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#4F46E5;color:#FFFFFF;padding:5px 10px;border-radius:4px;font-weight:bold;font-size:12px;margin-bottom:8px;&quot;&gt;① Chemin 1 — Automatique (4G)&lt;/div&gt;&lt;div style=&quot;font-size:11.5px;color:#1E293B;line-height:1.55;padding:0 4px;&quot;&gt;&amp;bull; Via le &lt;b&gt;boîtier Teltonika&lt;/b&gt; embarqué&lt;br&gt;&amp;bull; Lecture continue &lt;b&gt;K-LINE&lt;/b&gt; + GPS + capteurs&lt;br&gt;&amp;bull; Envoi automatique en &lt;b&gt;4G&lt;/b&gt; (flèches animées)&lt;br&gt;&amp;bull; Destination : &lt;b&gt;tracking.mygeoloc.ch&lt;/b&gt;&lt;br&gt;&amp;bull; Usage : &lt;b&gt;suivi temps réel&lt;/b&gt; de la flotte&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;align=left;verticalAlign=top;spacing=8;fontFamily=Segoe UI;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1586" y="518" width="288" height="198" as="geometry" />
         </mxCell>
-        <mxCell id="plus-sign" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;strokeWidth=2;fontFamily=Segoe UI;" value="&lt;b style=&quot;font-size:14px;color:#854D0E;&quot;&gt;+&lt;/b&gt;" vertex="1">
-          <mxGeometry height="24" width="24" x="1628" y="754" as="geometry" />
+
+        <mxCell id="legend-path2" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#EA580C;color:#FFFFFF;padding:5px 10px;border-radius:4px;font-weight:bold;font-size:12px;margin-bottom:8px;&quot;&gt;② Chemin 2 — Manuel (Borne)&lt;/div&gt;&lt;div style=&quot;font-size:11.5px;color:#1E293B;line-height:1.55;padding:0 4px;&quot;&gt;&amp;bull; Retrait physique de la &lt;b&gt;carte conducteur&lt;/b&gt;&lt;br&gt;&amp;bull; Passage &lt;b&gt;manuel&lt;/b&gt; à la &lt;b&gt;borne&lt;/b&gt; chez disponents&lt;br&gt;&amp;bull; Fichiers légaux signés (&lt;b&gt;.ddd&lt;/b&gt;) &amp;rarr; FTP &amp;rarr; RDS&lt;br&gt;&amp;bull; Import &lt;b&gt;manuel&lt;/b&gt; dans &lt;b&gt;Tacoscan&lt;/b&gt; (futur Tacoweb)&lt;br&gt;&amp;bull; Usage : &lt;b&gt;conformité OTR 1&lt;/b&gt; &amp;amp; envoi à l&#39;État&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2;align=left;verticalAlign=top;spacing=8;fontFamily=Segoe UI;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1586" y="734" width="288" height="208" as="geometry" />
         </mxCell>
-        <mxCell id="data-vehicule" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;strokeWidth=2;align=left;verticalAlign=top;spacing=8;fontFamily=Segoe UI;arcSize=6;shadow=1;" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#CA8A04;color:#FFFFFF;padding:5px 10px;border-radius:4px;font-weight:bold;font-size:12px;margin-bottom:6px;&quot;&gt;Données véhicule (K-LINE) + Données GPS — Exemple réel&lt;/div&gt;&lt;div style=&quot;background:#F1F5F9;padding:5px 8px;border-radius:4px;font-size:11px;color:#0F172A;margin-bottom:5px;&quot;&gt;&lt;b&gt;Véhicule 110.4001&lt;/b&gt; (Orllati)&lt;br&gt;&lt;b&gt;GPS :&lt;/b&gt; Route de Bettens 13.2, 1042 Assens (VD)&lt;br&gt;&lt;b&gt;Vitesse GPS :&lt;/b&gt; 0 km/h &amp;nbsp;|&amp;nbsp; &lt;b&gt;Km :&lt;/b&gt; 57 733 km &amp;nbsp;|&amp;nbsp; &lt;b&gt;Satellites :&lt;/b&gt; 33&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;color:#1E293B;line-height:1.45;padding:0 4px;&quot;&gt;&lt;b&gt;Capteurs (Sensor values) :&lt;/b&gt;&lt;br&gt;&amp;bull; &lt;b&gt;APC :&lt;/b&gt; Off &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; &lt;b&gt;K-LINE Vitesse :&lt;/b&gt; 0.00 km/h&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Odomètre :&lt;/b&gt; 319 239.00 km&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Statut conducteur :&lt;/b&gt; &lt;span style=&quot;color:#2563EB;&quot;&gt;Repos (0.00)&lt;/span&gt;&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE N° carte conducteur :&lt;/b&gt; 1000000034010700&lt;br&gt;&amp;bull; &lt;b&gt;K-LINE Présence de la carte :&lt;/b&gt; &lt;span style=&quot;color:#DC2626;font-weight:bold;&quot;&gt;0&lt;/span&gt;&lt;br&gt;&amp;bull; &lt;b&gt;Tension Batterie :&lt;/b&gt; 24.57 V &amp;nbsp;|&amp;nbsp; &lt;b&gt;Conducteur :&lt;/b&gt; Kejdi Berisha&lt;/div&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="282" width="430" x="1425" y="788" as="geometry" />
-        </mxCell>
-        <mxCell id="equal-sign" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2;fontFamily=Segoe UI;" value="&lt;b style=&quot;font-size:14px;color:#C2410C;&quot;&gt;=&lt;/b&gt;" vertex="1">
-          <mxGeometry height="24" width="24" x="1358" y="702" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-ml-to-tacoscan" edge="1" parent="1" source="note-marie-laure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=12;fontFamily=Segoe UI;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tacoscan-box" value="&lt;b&gt;import manuel&lt;/b&gt;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="492" y="147" />
-              <mxPoint x="492" y="347" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-ml-to-teltonika" edge="1" parent="1" source="note-marie-laure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#6366F1;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="teltonika-top" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="466" y="190" />
-              <mxPoint x="466" y="487" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-teltonika-to-mygeoloc" edge="1" parent="1" source="teltonika-top" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#0284C7;endArrow=block;endFill=1;flowAnimation=1;fontSize=11;fontFamily=Segoe UI;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="tracking-mygeoloc" value="&lt;b&gt;flux GPS &amp;amp; capteurs&lt;/b&gt;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="240" y="510" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-tacoweb-to-tacoscan" edge="1" parent="1" source="tacoweb-box" style="endArrow=block;endFill=1;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#059669;fontSize=11;fontFamily=Segoe UI;fontColor=#065F46;labelBackgroundColor=#FEFCE8;" target="tacoscan-box" value="&lt;i&gt;remplace&lt;/i&gt;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-tacoscan-to-dbsql" edge="1" parent="1" source="tacoscan-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#1D4ED8;endArrow=block;endFill=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="db-sql" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="975" y="310" />
-              <mxPoint x="975" y="256" />
-              <mxPoint x="1450" y="256" />
-              <mxPoint x="1450" y="268" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-disponents-to-rds" edge="1" parent="1" source="tachygraphe-disponents" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#EA580C;endArrow=block;endFill=1;flowAnimation=1;fontSize=12;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.77;entryDx=0;entryDy=0;" target="rds-group" value="&lt;b&gt;FTP&lt;/b&gt;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-service-to-dbsql" edge="1" parent="1" source="rds-service" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#4F46E5;flowAnimation=1;" target="db-sql" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-puce-to-teltonika" edge="1" parent="1" source="teltonika-puce" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#4F46E5;endArrow=block;endFill=1;flowAnimation=1;jumpStyle=arc;jumpSize=10;fontSize=11;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="teltonika-top" value="&lt;b&gt;télématique (4G)&lt;/b&gt;">
-          <mxGeometry relative="1" x="0.32" as="geometry">
+
+        <!-- ==================== CONNECTEURS & FLUX ==================== -->
+
+        <!-- CHEMIN 1 : Tachygraphe -> Boîtier Teltonika (K-LINE auto, animé) -->
+        <mxCell id="edge-tachy-to-teltonika" value="&lt;b&gt;① K-LINE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;(auto temps réel)&lt;/span&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#4F46E5;flowAnimation=1;fontSize=11;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.451;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tachygraphe-box" target="teltonika-box-group">
+          <mxGeometry x="0.46" relative="1" as="geometry">
             <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CHEMIN 1 : Données chauffeur (+ véhicule) -> Boîtier Teltonika (animé) -->
+        <mxCell id="edge-data-to-puce" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#4F46E5;flowAnimation=1;" edge="1" parent="1" source="data-chauffeur" target="teltonika-puce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CHEMIN 1 : Boîtier Teltonika -> Passerelle Teltonika (Envoi 4G animé) -->
+        <mxCell id="edge-puce-to-teltonika" value="&lt;b&gt;① Envoi auto (4G)&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#4F46E5;flowAnimation=1;fontSize=12;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="teltonika-puce" target="teltonika-top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CHEMIN 1 : Teltonika -> tracking.mygeoloc.ch (flux animé) -->
+        <mxCell id="edge-teltonika-to-mygeoloc" value="&lt;b&gt;flux GPS &amp;amp; capteurs&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#0284C7;flowAnimation=1;fontSize=11;fontFamily=Segoe UI;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="teltonika-top" target="tracking-mygeoloc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Marie-Laure -> Teltonika (pointillé) -->
+        <mxCell id="edge-ml-to-teltonika" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=8 6;strokeWidth=2;strokeColor=#6366F1;endArrow=open;endFill=0;endSize=10;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="note-marie-laure" target="teltonika-top">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1372" y="606" />
-              <mxPoint x="1372" y="500" />
+              <mxPoint x="541" y="354" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-data-to-puce" edge="1" parent="1" source="data-chauffeur" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#CA8A04;flowAnimation=1;" target="teltonika-puce" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-carte-to-equal" edge="1" parent="1" source="carte-box" style="endArrow=none;html=1;strokeWidth=2.5;strokeColor=#EA580C;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="equal-sign" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-equal-to-chauffeur-data" edge="1" parent="1" source="equal-sign" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#EA580C;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="data-chauffeur" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-carte-to-disponents" edge="1" parent="1" source="carte-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#EA580C;endArrow=block;endFill=1;jumpStyle=arc;jumpSize=10;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="tachygraphe-disponents" value="&lt;b&gt;lecture carte&lt;/b&gt;">
-          <mxGeometry relative="1" x="-0.32" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-tachy-to-carte" edge="1" parent="1" source="tachygraphe-box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#EA580C;startArrow=block;startFill=1;endArrow=block;endFill=1;flowAnimation=1;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#F1F5F9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" target="carte-box" value="&lt;b&gt;insertion carte&lt;/b&gt;">
-          <mxGeometry relative="1" x="-0.18" as="geometry">
-            <mxPoint as="offset" />
+
+        <!-- Marie-Laure -> Tacoscan (import manuel) -->
+        <mxCell id="edge-ml-to-tacoscan" value="&lt;b&gt;import&lt;br&gt;manuel&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=11;fontFamily=Segoe UI;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="note-marie-laure" target="tacoscan-box">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="970" y="787" />
-              <mxPoint x="970" y="732" />
+              <mxPoint x="872" y="225" />
+              <mxPoint x="872" y="363" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-chauffeur-to-carte" edge="1" parent="1" source="chauffeur-card" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeWidth=2.5;strokeColor=#EA580C;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="carte-box" value="&lt;b&gt;détient&lt;/b&gt;">
+
+        <!-- SOURCE COMMUNE : Chauffeur <-> Carte conducteur -->
+        <mxCell id="edge-chauffeur-to-carte" value="&lt;b&gt;détient&lt;/b&gt;" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeWidth=2.5;strokeColor=#EA580C;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="chauffeur-card" target="carte-box">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="9jAkb2RjcIZsxCohJdPE-1" parent="1" style="text;whiteSpace=wrap;html=1;" value="&lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 500ms 1 normal both running fade-in;&quot;&gt;&lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Identité et infos de la carte (fixes)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 372ms 1 normal both running fade-in;&quot;&gt;Nom, prénom, date de naissance, langue&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 500ms 1 normal both running fade-in;&quot;&gt;Numéro de carte conducteur, pays/autorité de délivrance, dates de validité&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 500ms 1 normal both running fade-in;&quot;&gt;Numéro du permis de conduire&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 500ms 1 normal both running fade-in;&quot;&gt;Clés/certificats cryptographiques (qui garantissent la valeur légale des fichiers &lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;.ddd&lt;/code&gt;&lt;/span&gt;)&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 500ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Activités du conducteur (enregistrées par le tachygraphe)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 384ms 1 normal both running fade-in;&quot;&gt;Temps de &lt;span&gt;&lt;strong&gt;conduite&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 306ms 1 normal both running fade-in;&quot;&gt;&lt;span&gt;&lt;strong&gt;Autres tâches&lt;/strong&gt;&lt;/span&gt; (chargement, déchargement, arrimage, etc.)&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 380ms 1 normal both running fade-in;&quot;&gt;&lt;span&gt;&lt;strong&gt;Disponibilité&lt;/strong&gt;&lt;/span&gt; (attente, co-conducteur)&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 225ms 1 normal both running fade-in;&quot;&gt;&lt;span&gt;&lt;strong&gt;Pauses et repos&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 327ms 1 normal both running fade-in;&quot;&gt;Statut conduite en solo / en équipage&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 327ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Véhicules utilisés&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 137ms 1 normal both running fade-in;&quot;&gt;Immatriculation et pays de chaque camion conduit&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 305ms 1 normal both running fade-in;&quot;&gt;Heures d&#39;insertion / retrait de la carte et &lt;span&gt;&lt;strong&gt;kilométrages début / fin&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 226ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Lieux et positions&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 274ms 1 normal both running fade-in;&quot;&gt;Pays de début et de fin de journée&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 274ms 1 normal both running fade-in;&quot;&gt;Sur les cartes/tachygraphes intelligents récents (&lt;span&gt;&lt;strong&gt;G2V2&lt;/strong&gt;&lt;/span&gt;) : passages de frontières automatiques, positions GNSS (début/fin de journée, toutes les 3 h de conduite, chargements/déchargements)&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 238ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Événements, anomalies et contrôles&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 113ms 1 normal both running fade-in;&quot;&gt;Incidents / anomalies (coupure d&#39;alimentation, erreur capteur, conflit de cartes, etc.)&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 244ms 1 normal both running fade-in;&quot;&gt;Conditions spéciales (&lt;span&gt;&lt;em&gt;OUT&lt;/em&gt;&lt;/span&gt; hors champ, &lt;span&gt;&lt;em&gt;ferry/train&lt;/em&gt;&lt;/span&gt;)&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 240ms 1 normal both running fade-in;&quot;&gt;Traces des derniers contrôles routiers et du dernier déchargement&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;" vertex="1">
-          <mxGeometry height="1120" width="960" x="630" y="1120" as="geometry" />
+
+        <!-- SOURCE COMMUNE : Tachygraphe (dans camion) <-> Carte conducteur -->
+        <mxCell id="edge-tachy-to-carte" value="&lt;b&gt;insertion / retrait&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;&quot;&gt;carte conducteur&lt;/span&gt;" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeWidth=2.5;strokeColor=#EA580C;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tachygraphe-box" target="carte-box">
+          <mxGeometry x="0.62" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
-        <UserObject label="&lt;ol&gt;&lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 210ms 1 normal both running fade-in;&quot;&gt;&lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Géolocalisation (GNSS / GPS)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 70ms 1 normal both running fade-in;&quot;&gt;Calcule en continu la position du camion, la vitesse GPS, le trajet, les arrêts et le nombre de satellites.&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 257ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Lecture de l&#39;état électrique et mécanique du camion&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 257ms 1 normal both running fade-in;&quot;&gt;Lit le contact (&lt;span&gt;&lt;strong&gt;APC&lt;/strong&gt;&lt;/span&gt; On/Off), la &lt;span&gt;&lt;strong&gt;tension batterie&lt;/strong&gt;&lt;/span&gt; (24 V), l&#39;odomètre et d&#39;autres capteurs/bus véhicule (CAN / FMS).&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 288ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Lecture en temps réel du tachygraphe (via la ligne &lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;K-LINE&lt;/code&gt;)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 32ms 1 normal both running fade-in;&quot;&gt;Récupère en direct les infos instantanées du tachygraphe : &lt;span&gt;&lt;strong&gt;vitesse tachygraphe&lt;/strong&gt;&lt;/span&gt;, &lt;span&gt;&lt;strong&gt;odomètre K-LINE&lt;/strong&gt;&lt;/span&gt;, &lt;span&gt;&lt;strong&gt;présence de la carte conducteur&lt;/strong&gt;&lt;/span&gt; (&lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;0&lt;/code&gt;&lt;/span&gt;/&lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;1&lt;/code&gt;&lt;/span&gt;), &lt;span&gt;&lt;strong&gt;n° de carte conducteur&lt;/strong&gt;&lt;/span&gt; et &lt;span&gt;&lt;strong&gt;statut en cours&lt;/strong&gt;&lt;/span&gt; (&lt;span&gt;&lt;em&gt;Repos&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Conduite&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Travail&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Disponibilité&lt;/em&gt;&lt;/span&gt;).&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 265ms 1 normal both running fade-in;&quot;&gt;&lt;span&gt;&lt;em&gt;(Note : c&#39;est la plateforme GeoLoc qui fait ensuite correspondre le n° de carte au nom du chauffeur, ex. « Kejdi Berisha »).&lt;/em&gt;&lt;/span&gt;&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 92ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Envoi vers GeoLoc via réseau mobile (4G)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 116ms 1 normal both running fade-in;&quot;&gt;Empaquette toutes ces données et les transmet en continu via sa &lt;span&gt;&lt;strong&gt;carte SIM&lt;/strong&gt;&lt;/span&gt; vers les serveurs de &lt;span&gt;&lt;strong&gt;GEOLOC SA (&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;tracking.mygeoloc.ch&lt;/code&gt;)&lt;/strong&gt;&lt;/span&gt;.&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 262ms 1 normal both running fade-in;&quot;&gt;En cas de perte de réseau (tunnel, zone blanche), le boîtier &lt;span&gt;&lt;strong&gt;stocke les points en mémoire interne&lt;/strong&gt;&lt;/span&gt; et les renvoie dès que la connexion 4G revient.&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;/ol&gt;&lt;hr style=&quot;width: 100%; height: 1px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; animation: 0.2s ease-out 188ms 1 normal both running fade-in;&quot;&gt;&lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;À noter pour votre architecture :&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 264ms 1 normal both running fade-in;&quot;&gt;Certains boîtiers Teltonika poids lourds (comme le &lt;span&gt;&lt;em&gt;FMC650&lt;/em&gt;&lt;/span&gt;) sont aussi capables, si l&#39;option est configurée avec la carte entreprise, de faire le &lt;span&gt;&lt;strong&gt;téléchargement à distance (Remote Download)&lt;/strong&gt;&lt;/span&gt; des fichiers légaux &lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;.ddd&lt;/code&gt;&lt;/span&gt; du tachygraphe et de la carte conducteur — ce qui évite aux chauffeurs de passer physiquement à la borne chez les disponents.&lt;/li&gt;&lt;/ul&gt;" link="&lt;ol&gt;&lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 210ms 1 normal both running fade-in;&quot;&gt;&lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Géolocalisation (GNSS / GPS)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 70ms 1 normal both running fade-in;&quot;&gt;Calcule en continu la position du camion, la vitesse GPS, le trajet, les arrêts et le nombre de satellites.&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 257ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Lecture de l&#39;état électrique et mécanique du camion&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 257ms 1 normal both running fade-in;&quot;&gt;Lit le contact (&lt;span&gt;&lt;strong&gt;APC&lt;/strong&gt;&lt;/span&gt; On/Off), la &lt;span&gt;&lt;strong&gt;tension batterie&lt;/strong&gt;&lt;/span&gt; (24 V), l&#39;odomètre et d&#39;autres capteurs/bus véhicule (CAN / FMS).&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 288ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Lecture en temps réel du tachygraphe (via la ligne &lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;K-LINE&lt;/code&gt;)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 32ms 1 normal both running fade-in;&quot;&gt;Récupère en direct les infos instantanées du tachygraphe : &lt;span&gt;&lt;strong&gt;vitesse tachygraphe&lt;/strong&gt;&lt;/span&gt;, &lt;span&gt;&lt;strong&gt;odomètre K-LINE&lt;/strong&gt;&lt;/span&gt;, &lt;span&gt;&lt;strong&gt;présence de la carte conducteur&lt;/strong&gt;&lt;/span&gt; (&lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;0&lt;/code&gt;&lt;/span&gt;/&lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;1&lt;/code&gt;&lt;/span&gt;), &lt;span&gt;&lt;strong&gt;n° de carte conducteur&lt;/strong&gt;&lt;/span&gt; et &lt;span&gt;&lt;strong&gt;statut en cours&lt;/strong&gt;&lt;/span&gt; (&lt;span&gt;&lt;em&gt;Repos&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Conduite&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Travail&lt;/em&gt;&lt;/span&gt;, &lt;span&gt;&lt;em&gt;Disponibilité&lt;/em&gt;&lt;/span&gt;).&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 265ms 1 normal both running fade-in;&quot;&gt;&lt;span&gt;&lt;em&gt;(Note : c&#39;est la plateforme GeoLoc qui fait ensuite correspondre le n° de carte au nom du chauffeur, ex. « Kejdi Berisha »).&lt;/em&gt;&lt;/span&gt;&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 92ms 1 normal both running fade-in;&quot;&gt;&#xa;  &lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;Envoi vers GeoLoc via réseau mobile (4G)&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 116ms 1 normal both running fade-in;&quot;&gt;Empaquette toutes ces données et les transmet en continu via sa &lt;span&gt;&lt;strong&gt;carte SIM&lt;/strong&gt;&lt;/span&gt; vers les serveurs de &lt;span&gt;&lt;strong&gt;GEOLOC SA (&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;tracking.mygeoloc.ch&lt;/code&gt;)&lt;/strong&gt;&lt;/span&gt;.&lt;/li&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 262ms 1 normal both running fade-in;&quot;&gt;En cas de perte de réseau (tunnel, zone blanche), le boîtier &lt;span&gt;&lt;strong&gt;stocke les points en mémoire interne&lt;/strong&gt;&lt;/span&gt; et les renvoie dès que la connexion 4G revient.&lt;/li&gt;&#xa;  &lt;/ul&gt;&#xa;  &lt;/li&gt;&#xa;  &lt;/ol&gt;&lt;hr style=&quot;width: 100%; height: 1px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; animation: 0.2s ease-out 188ms 1 normal both running fade-in;&quot;&gt;&lt;p dir=&quot;auto&quot; class=&quot;&quot;&gt;&lt;span&gt;&lt;strong&gt;À noter pour votre architecture :&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&#xa;  &lt;ul&gt;&#xa;  &lt;li dir=&quot;auto&quot; style=&quot;animation: 0.2s ease-out 264ms 1 normal both running fade-in;&quot;&gt;Certains boîtiers Teltonika poids lourds (comme le &lt;span&gt;&lt;em&gt;FMC650&lt;/em&gt;&lt;/span&gt;) sont aussi capables, si l&#39;option est configurée avec la carte entreprise, de faire le &lt;span&gt;&lt;strong&gt;téléchargement à distance (Remote Download)&lt;/strong&gt;&lt;/span&gt; des fichiers légaux &lt;span&gt;&lt;code dir=&quot;ltr&quot; class=&quot;whitespace-pre-wrap&quot; style=&quot;word-break: break-word;&quot;&gt;.ddd&lt;/code&gt;&lt;/span&gt; du tachygraphe et de la carte conducteur — ce qui évite aux chauffeurs de passer physiquement à la borne chez les disponents.&lt;/li&gt;&lt;/ul&gt;" id="9jAkb2RjcIZsxCohJdPE-3">
-          <mxCell parent="1" style="text;whiteSpace=wrap;html=1;" vertex="1">
-            <mxGeometry height="890" width="560" x="-96" y="1250" as="geometry" />
-          </mxCell>
-        </UserObject>
+
+        <!-- CHEMIN 2 (MANUEL) : Carte conducteur -> Borne de déchargement chez disponents -->
+        <mxCell id="edge-carte-to-disponents" value="&lt;b style=&quot;font-size:12px;&quot;&gt;② Déchargement MANUEL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#7C2D12;&quot;&gt;(le chauffeur passe sa carte à la borne)&lt;/span&gt;" style="endArrow=block;endFill=1;dashed=1;dashPattern=8 5;html=1;strokeWidth=3;strokeColor=#EA580C;fontSize=11;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFF7ED;labelBorderColor=#EA580C;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="carte-box" target="borne-disponents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CHEMIN 2 : Borne de déchargement -> RDS (FTP) -->
+        <mxCell id="edge-disponents-to-rds" value="&lt;b&gt;FTP&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#EA580C;fontSize=12;fontFamily=Segoe UI;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="borne-disponents" target="rds-group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tacoweb -> Tacoscan (remplace) -->
+        <mxCell id="edge-tacoweb-to-tacoscan" value="&lt;i&gt;remplace&lt;/i&gt;" style="endArrow=block;endFill=1;dashed=1;dashPattern=6 4;html=1;strokeWidth=2;strokeColor=#059669;fontSize=11;fontFamily=Segoe UI;fontColor=#065F46;labelBackgroundColor=#FEFCE8;" edge="1" parent="1" source="tacoweb-box" target="tacoscan-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tacoscan -> DB SQL (RDS) -->
+        <mxCell id="edge-tacoscan-to-dbsql" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#1D4ED8;endArrow=block;endFill=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.22;entryDx=0;entryDy=0;" edge="1" parent="1" source="tacoscan-box" target="db-sql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1222" y="329" />
+              <mxPoint x="1222" y="258" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RDS service -> DB SQL (animé) -->
+        <mxCell id="edge-service-to-dbsql" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#4F46E5;flowAnimation=1;" edge="1" parent="1" source="rds-service" target="db-sql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== NOTES DE RÉFÉRENCE (BAS DE PAGE) ==================== -->
+        <mxCell id="doc-teltonika" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#4F46E5;color:#FFFFFF;padding:7px 12px;border-radius:6px;font-weight:bold;font-size:13px;margin-bottom:10px;&quot;&gt;Notes — Rôle du boîtier télématique Teltonika (GPS + SIM 4G)&lt;/div&gt;&lt;div style=&quot;font-size:11.5px;color:#1E293B;line-height:1.5;padding:0 6px;&quot;&gt;&lt;b&gt;1. Géolocalisation (GNSS / GPS)&lt;/b&gt;&lt;br&gt;&amp;bull; Calcule en continu la position du camion, la vitesse GPS, le trajet, les arrêts et le nombre de satellites.&lt;br&gt;&lt;br&gt;&lt;b&gt;2. Lecture de l&#39;état électrique et mécanique du camion&lt;/b&gt;&lt;br&gt;&amp;bull; Lit le contact (&lt;b&gt;APC&lt;/b&gt; On/Off), la &lt;b&gt;tension batterie&lt;/b&gt; (24 V), l&#39;odomètre et d&#39;autres capteurs/bus véhicule (CAN / FMS).&lt;br&gt;&lt;br&gt;&lt;b&gt;3. Lecture en temps réel du tachygraphe (via la ligne K-LINE)&lt;/b&gt;&lt;br&gt;&amp;bull; Récupère en direct les infos instantanées du tachygraphe : &lt;b&gt;vitesse tachygraphe&lt;/b&gt;, &lt;b&gt;odomètre K-LINE&lt;/b&gt;, &lt;b&gt;présence de la carte conducteur&lt;/b&gt; (0/1), &lt;b&gt;n° de carte conducteur&lt;/b&gt; et &lt;b&gt;statut en cours&lt;/b&gt; (&lt;i&gt;Repos, Conduite, Travail, Disponibilité&lt;/i&gt;).&lt;br&gt;&amp;bull; &lt;i style=&quot;color:#475569;&quot;&gt;Note : c&#39;est la plateforme GeoLoc qui fait ensuite correspondre le n° de carte au nom du chauffeur (ex. « Kejdi Berisha »).&lt;/i&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;4. Envoi vers GeoLoc via réseau mobile (4G)&lt;/b&gt;&lt;br&gt;&amp;bull; Empaquette toutes ces données et les transmet en continu via sa &lt;b&gt;carte SIM&lt;/b&gt; vers les serveurs de &lt;b&gt;GEOLOC SA (tracking.mygeoloc.ch)&lt;/b&gt;.&lt;br&gt;&amp;bull; En cas de perte de réseau (tunnel, zone blanche), le boîtier &lt;b&gt;stocke les points en mémoire interne&lt;/b&gt; et les renvoie dès que la connexion 4G revient.&lt;br&gt;&lt;br&gt;&lt;div style=&quot;background:#EEF2FF;border-left:4px solid #4F46E5;padding:6px 10px;border-radius:4px;&quot;&gt;&lt;b&gt;À noter pour votre architecture :&lt;/b&gt; Certains boîtiers Teltonika poids lourds (comme le &lt;i&gt;FMC650&lt;/i&gt;) sont aussi capables, si l&#39;option est configurée avec la carte entreprise, de faire le &lt;b&gt;téléchargement à distance (Remote Download)&lt;/b&gt; des fichiers légaux &lt;b&gt;.ddd&lt;/b&gt; du tachygraphe et de la carte conducteur — ce qui évite aux chauffeurs de passer physiquement à la borne chez les disponents.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;align=left;verticalAlign=top;spacing=10;fontFamily=Segoe UI;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1085" width="910" height="465" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc-carte-conducteur" value="&lt;div style=&quot;text-align:left;font-family:Segoe UI;&quot;&gt;&lt;div style=&quot;background:#EA580C;color:#FFFFFF;padding:7px 12px;border-radius:6px;font-weight:bold;font-size:13px;margin-bottom:10px;&quot;&gt;Notes — Contenu de la carte conducteur (OTR 1 / Suisse)&lt;/div&gt;&lt;div style=&quot;font-size:11.5px;color:#1E293B;line-height:1.5;padding:0 6px;&quot;&gt;&lt;b&gt;1. Identité et infos de la carte (fixes)&lt;/b&gt;&lt;br&gt;&amp;bull; Nom, prénom, date de naissance, langue&lt;br&gt;&amp;bull; Numéro de carte conducteur, pays/autorité de délivrance, dates de validité (5 ans), n° de permis de conduire&lt;br&gt;&amp;bull; Clés/certificats cryptographiques (garantissent la valeur légale des fichiers &lt;b&gt;.ddd&lt;/b&gt;)&lt;br&gt;&lt;br&gt;&lt;b&gt;2. Activités du conducteur (enregistrées par le tachygraphe)&lt;/b&gt;&lt;br&gt;&amp;bull; Temps de &lt;b&gt;conduite&lt;/b&gt;, &lt;b&gt;autres tâches&lt;/b&gt; (chargement, déchargement, arrimage...), &lt;b&gt;disponibilité&lt;/b&gt; (attente, co-conducteur), &lt;b&gt;pauses et repos&lt;/b&gt;, statut solo / équipage&lt;br&gt;&lt;br&gt;&lt;b&gt;3. Véhicules utilisés&lt;/b&gt;&lt;br&gt;&amp;bull; Immatriculation et pays de chaque camion conduit, heures d&#39;insertion/retrait de la carte et &lt;b&gt;kilométrages début / fin&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;4. Lieux et positions&lt;/b&gt;&lt;br&gt;&amp;bull; Pays de début et de fin de journée ; sur les cartes/tachygraphes intelligents récents (&lt;b&gt;G2V2&lt;/b&gt;) : passages de frontières automatiques et positions GNSS (début/fin de journée, toutes les 3 h de conduite, chargements/déchargements)&lt;br&gt;&lt;br&gt;&lt;b&gt;5. Événements, anomalies et contrôles&lt;/b&gt;&lt;br&gt;&amp;bull; Incidents / anomalies (coupure d&#39;alimentation, erreur capteur, conflit de cartes...), conditions spéciales (&lt;i&gt;OUT&lt;/i&gt; hors champ, &lt;i&gt;ferry/train&lt;/i&gt;), traces des derniers contrôles routiers et du dernier déchargement&lt;/div&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;align=left;verticalAlign=top;spacing=10;fontFamily=Segoe UI;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="1085" width="920" height="465" as="geometry" />
+        </mxCell>
+
       </root>
     </mxGraphModel>
   </diagram>
