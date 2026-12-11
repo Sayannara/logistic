@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Antigravity">
   <diagram id="camion-teltonika-tachygraphe" name="Camion - Teltonika, Mobatime &amp; RDS">
-    <mxGraphModel dx="2384" dy="1077" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="2300" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1371" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="2300" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -17,10 +17,10 @@
           <mxGeometry height="108" width="260" x="30" y="148" as="geometry" />
         </mxCell>
         <mxCell id="tacho-teltonika" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2.5;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;tacho.teltonika.lt&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#4338CA;&quot;&gt;(Teltonika — plateforme web)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;&quot;&gt;Données tachygraphe à distance &amp;amp; cartes conducteurs (.ddd)&lt;/span&gt;" vertex="1">
-          <mxGeometry height="108" width="255" x="307" y="148" as="geometry" />
+          <mxGeometry height="108" width="255" x="590" y="148" as="geometry" />
         </mxCell>
         <mxCell id="note-marie-laure" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2.5;fontFamily=Segoe UI;arcSize=14;shadow=1;spacing=8;" value="&lt;b style=&quot;font-size:14px;color:#312E81;&quot;&gt;georoad.mygeoloc.ch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#4338CA;&quot;&gt;&lt;b&gt;(GEOLOC SA — plateforme web RPLP III)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#475569;&quot;&gt;Marie-Laure — Geo Road : RPLP III, données chauffeurs, heures &amp;amp; absences&lt;/span&gt;" vertex="1">
-          <mxGeometry height="108" width="265" x="580" y="148" as="geometry" />
+          <mxGeometry height="108" width="265" x="315" y="148" as="geometry" />
         </mxCell>
         <mxCell id="geoloc-server-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;verticalAlign=top;spacingTop=8;fontFamily=Segoe UI;arcSize=8;shadow=1;" value="&lt;b style=&quot;font-size:12.5px;color:#312E81;&quot;&gt;Serveur de collecte (GEOLOC SA)&lt;/b&gt;" vertex="1">
           <mxGeometry height="106" width="532" x="30" y="294" as="geometry" />
@@ -30,12 +30,6 @@
         </mxCell>
         <mxCell id="geoloc-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Segoe UI;" value="&lt;br&gt;&lt;b style=&quot;font-size:12px;color:#1E3A8A;&quot;&gt;DB GEOLOC&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#1E40AF;&quot;&gt;GPS, K-LINE &amp;amp; Tacho&lt;/span&gt;" vertex="1">
           <mxGeometry height="76" width="144" x="396" y="314" as="geometry" />
-        </mxCell>
-        <mxCell id="georoad-server-group" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6366F1;strokeWidth=2;verticalAlign=top;spacingTop=8;fontFamily=Segoe UI;arcSize=8;shadow=1;" value="&lt;b style=&quot;font-size:12.5px;color:#312E81;&quot;&gt;Serveur GeoRoad&lt;/b&gt;" vertex="1">
-          <mxGeometry height="106" width="265" x="580" y="294" as="geometry" />
-        </mxCell>
-        <mxCell id="georoad-server" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;fontFamily=Segoe UI;arcSize=14;" value="&lt;b style=&quot;font-size:12px;color:#312E81;&quot;&gt;Serveur georoad.mygeoloc.ch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#475569;&quot;&gt;Gère georoad.mygeoloc.ch (RPLP III)&lt;/span&gt;" vertex="1">
-          <mxGeometry height="56" width="229" x="598" y="330" as="geometry" />
         </mxCell>
         <mxCell id="teltonika-top" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=24;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2.5;fontFamily=Segoe UI;shadow=1;" value="&lt;b style=&quot;font-size:15px;color:#312E81;&quot;&gt;① Flux télématique (4G)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#4338CA;&quot;&gt;Envoi automatique depuis le boîtier&lt;/span&gt;" vertex="1">
           <mxGeometry height="66" width="290" x="100" y="440" as="geometry" />
@@ -216,30 +210,32 @@
         <mxCell id="edge-teltonika-to-server" edge="1" parent="1" source="teltonika-top" style="endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#4F46E5;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.404;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="geoloc-server-group" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-teltonika-to-georoad-server" edge="1" parent="1" source="teltonika-top" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#6366F1;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="georoad-server-group" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="edge-teltonika-to-georoad-server" edge="1" parent="1" source="teltonika-top" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;html=1;strokeWidth=3;strokeColor=#6366F1;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=0;exitDx=0;exitDy=0;entryX=0.506;entryY=1.06;entryDx=0;entryDy=0;entryPerimeter=0;" target="tacho-teltonika" value="">
+          <mxGeometry relative="1" x="-0.2353" as="geometry">
             <Array as="points">
-              <mxPoint x="338" y="414" />
-              <mxPoint x="713" y="414" />
+              <mxPoint x="337.8" y="414" />
+              <mxPoint x="720" y="414" />
             </Array>
+            <mxPoint x="710" y="280" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="edge-ingest-to-db" edge="1" parent="1" source="geoloc-ingest" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#1D4ED8;flowAnimation=1;" target="geoloc-db" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-server-to-mygeoloc" edge="1" parent="1" source="geoloc-server-group" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#0284C7;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;exitX=0.244;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="tracking-mygeoloc" value="&lt;b&gt;lecture DB&lt;/b&gt;">
+        <mxCell id="edge-server-to-mygeoloc" edge="1" parent="1" source="geoloc-server-group" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#0284C7;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;exitX=0.244;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="tracking-mygeoloc" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-server-to-tacho" edge="1" parent="1" source="geoloc-server-group" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#4F46E5;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.76;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="tacho-teltonika" value="&lt;b&gt;flux tacho&lt;/b&gt;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-server-to-georoad" edge="1" parent="1" source="georoad-server-group" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#6366F1;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="note-marie-laure" value="&lt;b&gt;RPLP III&lt;/b&gt;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-ml-to-tacoscan" edge="1" parent="1" source="note-marie-laure" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=11;fontFamily=Segoe UI;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tacoscan-box" value="&lt;b&gt;import&lt;br&gt;manuel&lt;/b&gt;">
+        <mxCell id="edge-server-to-tacho" edge="1" parent="1" source="geoloc-server-group" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;strokeColor=#4F46E5;flowAnimation=1;fontSize=10.5;fontFamily=Segoe UI;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0.76;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.453;entryY=0.996;entryDx=0;entryDy=0;entryPerimeter=0;" target="note-marie-laure" value="">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="268.32" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-ml-to-tacoscan" edge="1" parent="1" source="tacho-teltonika" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2.5;strokeColor=#2563EB;endArrow=block;endFill=1;fontSize=11;fontFamily=Segoe UI;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tacoscan-box" value="&lt;b&gt;import&lt;br&gt;manuel&lt;/b&gt;">
+          <mxGeometry relative="1" x="0.374" as="geometry">
             <Array as="points">
-              <mxPoint x="878" y="218" />
+              <mxPoint x="860" y="202" />
+              <mxPoint x="860" y="346" />
+              <mxPoint x="878" y="346" />
               <mxPoint x="878" y="363" />
             </Array>
           </mxGeometry>
